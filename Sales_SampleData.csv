@@ -1,0 +1,54 @@
+date,first,last,addr,city,st,zip,prod_id,prod_desc,unit_price,qty,total
+2015-01-02 17:08:00,C-3Po,Mcdaniel,8717 Pheasant Run,Monument Valley,UT,84536,503,Nut,25,1,25
+2015-01-03 12:42:00,Tey How,Barker,4683 Lexington Court,East Wallingford,VT,05742,505,Bolt,100,1,100
+2015-01-04 10:31:00,Dodonna,Walker,7718 Fawn Court,Earle,AR,72331,513,Hammer,827,1,827
+2015-01-05 10:06:00,Clone Commander Cody,Greene,1220 Route 44,Milmine,IL,61855,501,Washer,10,1,10
+2015-01-06 10:55:00,Jobal,Johnston,8751 Beechwood Drive,Slickville,PA,15684,503,Nut,25,1,25
+2015-01-06 12:38:00,Dodonna,Johnston,5917 3rd Street East,Dundee,MI,48131,503,Nut,25,1,25
+2015-01-06 17:44:00,Rabe,Vincent,3541 3rd Street,Salol,MN,56756,504,Screw,50,1,50
+2015-01-06 17:44:00,Rabe,Vincent,3541 3rd Street,Salol,MN,56756,505,Bolt,100,1,100
+2015-01-06 17:44:00,Rabe,Vincent,3541 3rd Street,Salol,MN,56756,502,Nail,25,1,25
+2015-01-06 17:44:00,Rabe,Vincent,3541 3rd Street,Salol,MN,56756,509,Clamp,299,1,299
+2015-01-07 11:37:00,Sola,Benson,2138 Lake Street,Alum Creek,WV,25003,508,Bradawl,199,1,199
+2015-01-07 11:39:00,Tey How,Benson,3306 Edgewood Road,Hallsboro,NC,28442,502,Nail,25,1,25
+2015-01-07 13:35:00,Gold Leader,Le,4069 Sycamore Street,Argonne,WI,54511,503,Nut,25,1,25
+2015-01-07 15:09:00,Rabe,Greene,8560 Pheasant Run,Hardyville,KY,42746,502,Nail,25,1,25
+2015-01-08 12:38:00,Jobal,Mitchell,1198 West Avenue,Falkner,MS,38629,508,Bradawl,199,1,199
+2015-01-08 12:38:00,Jobal,Mitchell,1198 West Avenue,Falkner,MS,38629,502,Nail,25,1,25
+2015-01-08 16:13:00,Jango Fett,Jimenez,3344 Lake Avenue,Norfolk,VA,23505,501,Washer,10,1,10
+2015-01-09 10:26:00,Lama Su,Garza,179 Franklin Court,Wingate,MD,21675,504,Screw,50,1,50
+2015-01-11 09:13:00,Lieutenant Mitaka,Schmidt,5798 Williams Street,Bolivar,TN,38008,505,Bolt,100,1,100
+2015-01-11 09:13:00,Lieutenant Mitaka,Schmidt,5798 Williams Street,Bolivar,TN,38008,506,Sandpaper,300,1,300
+2015-01-11 09:36:00,On Medon,Curtis,2401 Edgewood Road,Baton Rouge,LA,70818,501,Washer,10,1,10
+2015-01-11 09:36:00,On Medon,Curtis,2401 Edgewood Road,Baton Rouge,LA,70818,509,Clamp,299,1,299
+2015-01-11 09:36:00,On Medon,Curtis,2401 Edgewood Road,Baton Rouge,LA,70818,508,Bradawl,199,1,199
+2015-01-11 11:51:00,Jabba,Walker,9967 Sycamore Drive,Russell,KY,41169,502,Nail,25,1,25
+2015-01-11 13:58:00,Snap,Rivera,7148 Jackson Avenue,Albion,RI,02802,510,Screwdriver,399,1,399
+2015-01-12 14:31:00,Rey,Mcbride,9348 William Street,Custer,MI,49405,504,Screw,50,1,50
+2015-01-13 15:23:00,Jira,Adams,7763 Main Street,Leesburg,IN,46538,504,Screw,50,1,50
+2015-01-13 16:42:00,C-3Po,Pollard,3934 Main Street,Manhattan,KS,66503,504,Screw,50,1,50
+2015-01-14 10:38:00,Padme,Le,5873 Briarwood Court,Selden,KS,67757,502,Nail,25,1,25
+2015-01-14 10:38:00,Padme,Le,5873 Briarwood Court,Selden,KS,67757,518,Level,1698,1,1698
+2015-01-14 11:26:00,Bala-Tik,Rodriguez,7381 3rd Street,Wagner,SD,57380,520,Anvil,1620,1,1620
+2015-01-15 12:07:00,Lieutenant Mitaka,Oneill,7853 Devonshire Drive,Minneapolis,MN,55403,509,Clamp,299,1,299
+2015-01-15 15:37:00,Plo Koon,Oneill,5437 5th Street,Cement,OK,73017,502,Nail,25,1,25
+2015-01-15 15:37:00,Plo Koon,Oneill,5437 5th Street,Cement,OK,73017,508,Bradawl,199,1,199
+2015-01-18 11:08:00,On Medon,Mccarthy,6662 Madison Street,Williamsport,MD,21795,508,Bradawl,199,1,199
+2015-01-18 11:08:00,On Medon,Mccarthy,6662 Madison Street,Williamsport,MD,21795,504,Screw,50,1,50
+2015-01-18 11:08:00,On Medon,Mccarthy,6662 Madison Street,Williamsport,MD,21795,505,Bolt,100,1,100
+2015-01-19 09:14:00,Mace Windu,Woodward,5655 Jefferson Court,Milan,NM,87021,505,Bolt,100,1,100
+2015-01-20 12:28:00,Dodonna,Burke,3580 Jefferson Court,Hollenberg,KS,66946,502,Nail,25,1,25
+2015-01-20 14:06:00,Padme,Le,5873 Briarwood Court,Selden,KS,67757,503,Nut,25,2,50
+2015-01-21 11:33:00,Jabba,Adams,1313 5th Street,Lakeland,MI,48143,501,Washer,10,1,10
+2015-01-21 11:33:00,Jabba,Adams,1313 5th Street,Lakeland,MI,48143,503,Nut,25,1,25
+2015-01-21 11:33:00,Jabba,Adams,1313 5th Street,Lakeland,MI,48143,502,Nail,25,1,25
+2015-01-21 11:38:00,Bala-Tik,Elliott,9088 Valley Road,Bayport,MN,55003,506,Sandpaper,300,1,300
+2015-01-21 17:29:00,Motti,Mcbride,6879 Pheasant Run,Windham,NH,03087,504,Screw,50,2,100
+2015-01-22 13:25:00,Tey How,Ferguson,9465 Williams Street,Saint Johns,MI,48879,505,Bolt,100,1,100
+2015-01-22 13:25:00,Tey How,Ferguson,9465 Williams Street,Saint Johns,MI,48879,502,Nail,25,1,25
+2015-01-23 09:30:00,Tey How,Gordon,5972 9th Street West,West Rutland,VT,05777,503,Nut,25,1,25
+2015-01-23 14:26:00,Jabba,Barker,5363 Walnut Street,Oklahoma City,OK,73102,502,Nail,25,2,50
+2015-01-25 12:25:00,Darth Maul,Wood,1988 Sycamore Drive,Masterson,TX,79058,505,Bolt,100,1,100
+2015-01-30 10:20:00,Wedge,Elliott,7110 Strawberry Lane,East Wakefield,NH,03830,505,Bolt,100,1,100
+2015-01-30 10:20:00,Wedge,Elliott,7110 Strawberry Lane,East Wakefield,NH,03830,503,Nut,25,1,25
+2015-01-30 10:20:00,Wedge,Elliott,7110 Strawberry Lane,East Wakefield,NH,03830,504,Screw,50,1,50

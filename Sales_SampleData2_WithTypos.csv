@@ -1,0 +1,79 @@
+date,first,last,addr,city,st,zip,prod_id,prod_desc,unit_price,qty,total
+2015-02-01 10:34:00,Rey,Mcbride,9348 William Street,Custer,MI,49405,512,Scraper,799,1,799
+2015-02-01 10:34:00,Rey,Mcbride,9348 William Street,Custer,MI,49405,505,Bolt,100,1,100
+2015-02-01 10:34:00,Rey,Mcbride,9348 William Street,Custer,MI,49405,501,Washer,10,1,10
+2015-02-01 10:34:00,Rey,Mcbride,9348 William Street,Custer,MI,49405,503,Nut,25,1,25
+2015-02-01 15:55:00,Dodonna,Ingram,5838 Route 1,Morris,OK,74445,511,Chisel,499,1,499
+2015-02-03 12:15:00,On Medon,Curtis,2401 Edgewood Road,Baton Rouge,LA,70818,503,Nut,25,1,25
+2015-02-03 13:06:00,Clone Commander Cody,Le,2287 Main Street,Byron,GA,31008,501,Washer,10,1,10
+2015-02-03 13:06:00,Clone Commander Cody,Le,2287 Main Street,Byron,GA,31008,509,Clamp,299,1,299
+2015-02-03 16:49:00,Dodonna,Walker,7718 Fawn Court,Earle,AR,72331,513,Hammer,827,1,827
+2015-02-04 13:05:00,Tey How,Ferguson,9465 Williams Street,Saint Johns,MI,48879,512,Scraper,799,1,799
+2015-02-04 13:05:00,Tey How,Ferguson,9465 Williams Street,Saint Johns,MI,48879,505,Bolt,100,1,100
+2015-02-04 13:05:00,Tey How,Ferguson,9465 Williams Street,Saint Johns,MI,48879,501,Washer,10,1,10
+2015-02-04 13:38:00,Dodonna,Burke,3580 Jefferson Court,Hollenberg,KS,66946,509,Clamp,299,1,299
+2015-02-04 13:38:00,Dodonna,Burke,3580 Jefferson Court,Hollenberg,KS,66946,503,Nut,25,1,25
+2015-02-04 13:38:00,Dodonna,Burke,3580 Jefferson Court,Hollenberg,KS,66946,505,Bolt,100,1,100
+2015-02-04 13:38:00,Dodonna,Burke,3580 Jefferson Court,Hollenberg,KS,66946,502,Nail,25,1,25
+2015-02-07 17:39:00,C-3Po,Mcdaniel,8717 Pheasant Run,Monument Valley,UT,84536,501,Washer,10,1,10
+2015-02-07 17:39:00,C-3Po,Mcdaniel,8717 Pheasant Run,Monument Valley,UT,84536,512,Scraper,799,1,799
+2015-02-08 11:38:00,Dodonna,Johnston,5917 3rd Street East,Dundee,MI,48131,510,Screwdriver,399,1,399
+2015-02-08 11:38:00,Dodonna,Johnston,5917 3rd Street East,Dundee,MI,48131,505,Bolt,100,1,100
+2015-02-08 11:38:00,Dodonna,Johnston,5917 3rd Street East,Dundee,MI,48131,501,Washer,10,1,10
+2015-02-08 16:39:00,Orn Free Taa,Woodward,7670 Madison Street,Terreton,ID,83450,501,Washer,10,1,10
+2015-02-10 09:11:00,Plo Koon,Oneill,5437 5th Street,Cement,OK,73017,512,Scraper,799,1,799
+2015-02-10 09:11:00,Plo Koon,Oneill,5437 5th Street,Cement,OK,73017,502,Nail,25,1,25
+2015-02-10 09:56:00,Padme,Le,5873 Briarwood Court,Selden,KS,67757,502,Nail,25,1,25
+2015-02-10 09:56:00,Padme,Le,5873 Briarwood Court,Selden,KS,67757,506,Sandpaper,300,1,300
+2015-02-10 09:56:00,Padme,Le,5873 Briarwood Court,Selden,KS,67757,510,Screwdriver,399,1,399
+2015-02-10 09:56:00,Padme,Le,5873 Briarwood Court,Selden,KS,67757,512,Scraper,799,1,799
+2015-02-10 10:45:00,Tey How,Barker,4683 Lexington Court,East Wallingford,VT,05742,501,Washer,10,1,10
+2015-02-10 12:36:00,Mace Windu,Woodward,5655 Jefferson Court,Milan,NM,87021,502,Nail,25,1,25
+2015-02-10 12:36:00,Mace Windu,Woodward,5655 Jefferson Court,Milan,NM,87021,504,Screw,50,1,50
+2015-02-10 12:36:00,Mace Windu,Woodward,5655 Jefferson Court,Milan,NM,87021,512,Scraper,799,1,799
+2015-02-10 13:29:00,On Medon,Mccarthy,6662 Madison Street,Williamsport,MD,21795,506,Sandpaper,300,1,300
+2015-02-10 13:29:00,On Medon,Mccarthy,6662 Madison Street,Williamsport,MD,21795,511,Chisel,499,1,499
+2015-02-12 11:32:00,Sola,Benson,2138 Lake Street,Alum Creek,WV,25003,508,Bradawl,199,1,199
+2015-02-12 15:47:00,Piett,Mccarthy,4997 Park Avenue,Patten,ME,04765,511,Chisel,499,1,499
+2015-02-13 14:29:00,Captain Antilles,Elliott,6294 Heather Lane,San Juan,PR,00913,508,Bradawl,199,2,398
+2015-02-13 14:29:00,Captain Antilles,Elliott,6294 Heather Lane,San Juan,PR,00913,504,Screw,50,1,50
+2015-02-13 17:54:00,Jabba,Barker,5363 Walnut Street,Oklahoma City,OK,73102,512,Scraper,799,1,799
+2015-02-13 17:54:00,Jabba,Barker,5363 Walnut Street,Oklahoma City,OK,73102,503,Nut,25,1,25
+2015-02-14 13:27:00,Obi-Wan,Mcbride,1037 Strawberry Lane,Kansas City,MO,64127,511,Chisel,499,1,499
+2015-02-14 15:36:00,Jobal,Mitchell,1198 West Avenue,Falkner,MS,38629,504,Screw,50,1,50
+2015-02-14 15:36:00,Jobal,Mitchell,1198 West Avenue,Falkner,MS,38629,513,Hammer,827,1,827
+2015-02-14 15:36:00,Jobal,Mitchell,1198 West Avenue,Falkner,MS,38629,503,Nut,25,1,25
+2015-02-15 11:24:00,Captain Antilles,Elliott,6294 Heather Lane,San Juan,PR,00913,511,Chisel,499,1,499
+2015-02-15 11:24:00,Captain Antilles,Elliott,6294 Heather Lane,San Juan,PR,00913,502,Nail,25,1,25
+2015-02-15 11:24:00,Captain Antilles,Elliott,6294 Heather Lane,San Juan,PR,00913,501,Washer,10,1,10
+2015-02-15 17:47:00,Jira,Adams,7763 Main Street,Leesburg,IN,46538,504,Screw,50,1,50
+2015-02-15 17:47:00,Jira,Adams,7763 Main Street,Leesburg,IN,46538,512,Scraper,799,1,799
+2015-02-15 17:48:00,Lama Su,Garza,179 Franklin Court,Wingate,MD,21675,512,Scraper,799,1,799
+2015-02-16 13:04:00,Bala-Tik,Elliott,9088 Valley Road,Bayport,MN,55003,510,Screwdriver,399,1,399
+2015-02-16 13:04:00,Bala-Tik,Elliott,9088 Valley Road,Bayport,MN,55003,502,Nail,25,1,25
+2015-02-16 13:04:00,Bala-Tik,Elliott,9088 Valley Road,Bayport,MN,55003,504,Screw,50,1,50
+2015-02-16 13:04:00,Bala-Tik,Elliott,9088 Valley Road,Bayport,MN,55003,501,Washer,10,1,10
+2015-02-16 13:04:00,Bala-Tik,Elliott,9088 Valley Road,Bayport,MN,55003,508,Bradawl,199,1,199
+2015-02-17 13:16:00,Rabe,Vincent,3541 3rd Street,Salol,MN,56756,502,Nail,25,1,25
+2015-02-17 14:03:00,Motti,Mcbride,6879 Pheasant Run,Windham,NH,03087,510,Screwdriver,399,2,798
+2015-02-19 12:12:00,C-3Po,Pollard,3934 Main Street,Manhattan,KS,66503,502,Nail,25,1,25
+2015-02-19 12:12:00,C-3Po,Pollard,3934 Main Street,Manhattan,KS,66503,501,Washer,10,1,10
+2015-02-19 12:12:00,C-3Po,Pollard,3934 Main Street,Manhattan,KS,66503,504,Screw,50,1,50
+2015-02-19 12:12:00,C-3Po,Pollard,3934 Main Street,Manhattan,KS,66503,513,Hammer,827,1,827
+2015-02-19 12:12:00,C-3Po,Pollard,3934 Main Street,Manhattan,KS,66503,503,Nut,25,1,25
+2015-02-19 12:20:00,Jabba,Walker,9967 Sycamore Drive,Russell,KY,41169,501,Washer,10,1,10
+2015-02-19 12:20:00,Jabba,Walker,9967 Sycamore Drive,Russell,KY,41169,511,Chisel,499,1,499
+2015-02-19 12:20:00,Jabba,Walker,9967 Sycamore Drive,Russell,KY,41169,509,Clamp,299,1,299
+2015-02-20 10:25:00,Bala-Tik,Ingram,1819 Pheasant Run,Moca,PR,00676,508,Bradawl,199,1,199
+2015-02-20 10:25:00,Bala-Tik,Ingram,1819 Pheasant Run,Moca,PR,00676,503,Nut,25,1,25
+2015-02-20 10:25:00,Bala-Tik,Ingram,1819 Pheasant Run,Moca,PR,00676,503,Nut,25,1,25
+2015-02-20 17:40:00,Fode/Beed,Francis,9993 Inverness Drive,Conway,NC,27820,501,Washer,10,1,10
+2015-02-20 17:40:00,Fode/Beed,Francis,9993 Inverness Drive,Conway,NC,27820,511,Chisel,499,1,499
+2015-02-21 10:03:00,Lieutenant Mitaka,Oneill,7853 Devonshire Drive,Minneapolis,MN,55403,510,Screwdriver,399,1,399
+2015-02-23 09:32:00,Jabba,Oneill,9371 Walnut Street,Swampscott,MA,01907,509,Clamp,299,1,299
+2015-02-23 16:36:00,Wedge,Elliott,7110 Strawberry Lane,East Wakefield,NH,03830,504,Screw,50,3,150
+2015-02-23 16:36:00,Wedge,Elliott,7110 Strawberry Lane,East Wakefield,NH,03830,506,Sandpaper,300,1,300
+2015-02-24 15:19:00,Padme,Le,5873 Briarwood Court,Selden,KS,67757,508,Bradawl,199,1,199
+2015-02-25 09:36:00,Captain Antilles,Elliott,6294 Heather Lane,San Juan,PR,00913,501,Washer,10,1,10
+2015-02-25 09:48:00,Piett,Mcbride,4982 Franklin Court,Boise,ID,83703,509,Clamp,299,1,299
+2015-02-27 12:23:00,Gold Leader,Le,4069 Sycamore Street,Argonne,WI,54511,510,Screwdriver,399,1,399

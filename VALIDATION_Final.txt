@@ -1,0 +1,515 @@
+Submission file: Final.data302
+
+Running action queries...
+
+---------------------------------------q1--------------------------------------
+
+sql:
+
+SELECT year,
+       month,
+       1.*sum(qty*unit_price)/100 as Sales,
+       count(DISTINCT invoice_id) as NumInvoices,
+       count(DISTINCT cust_id) as NumCust,
+       1.*count(DISTINCT invoice_id)/count(DISTINCT cust_id) as InvoicesPerCust,
+       (1.*sum(qty*unit_price)/100)/count(DISTINCT cust_id) as SalesPerCust,
+       (1.*sum(qty*unit_price)/100)/count(DISTINCT invoice_id) as SalesPerInvoice
+FROM tInvoice
+JOIN tCust USING(cust_id)
+JOIN tInvoiceDetail USING(invoice_id)
+JOIN tProd USING(prod_id)
+GROUP BY year, month
+ORDER BY year ASC, month ASC
+;
+
+params:
+None
+
+Output:
+(NOTE: Output truncated to save space in this report)
+Head:
+ year  month    Sales  NumInvoices  NumCust  InvoicesPerCust  SalesPerCust  SalesPerInvoice
+ 2016      1 10279.96          148      124         1.193548     82.902903        69.459189
+ 2016      2 12277.69          149      126         1.182540     97.441984        82.400604
+ 2016      3 14079.24          153      131         1.167939    107.475115        92.021176
+ 2016      4 12915.68          181      131         1.381679     98.592977        71.357348
+ 2016      5 12788.72          157      130         1.207692     98.374769        81.456815
+
+Tail:
+ year  month    Sales  NumInvoices  NumCust  InvoicesPerCust  SalesPerCust  SalesPerInvoice
+ 2024      7 28892.83          364      214         1.700935    135.013224        79.375907
+ 2024      8 22465.51          271      214         1.266355    104.979019        82.898561
+ 2024      9 28194.08          361      212         1.702830    132.990943        78.099945
+ 2024     10 35045.21          370      213         1.737089    164.531502        94.716784
+ 2024     11 25621.61          380      213         1.784038    120.289249        67.425289
+
+Number of records returned:
+107
+
+Runtime (secs):
+0.083698
+
+-----------------------------------end of q1-----------------------------------
+
+
+---------------------------------------q2--------------------------------------
+
+sql:
+
+WITH 
+LowestMonth as
+(
+SELECT year, month, 1.*sum(qty*unit_price)/100 as Sales
+FROM tInvoice
+JOIN tInvoiceDetail USING(invoice_id)
+JOIN tProd USING(prod_id)
+GROUP BY year, month
+ORDER BY Sales 
+)
+SELECT *
+FROM LowestMonth
+WHERE year IN (SELECT year FROM LowestMonth)
+    AND month IN (SELECT month FROM LowestMonth)
+GROUP BY year
+ORDER BY year ASC, month ASC
+;
+
+params:
+None
+
+Output:
+ year  month    Sales
+ 2016      1 10279.96
+ 2017      1 11721.39
+ 2018      1 12369.39
+ 2019     10 16027.27
+ 2020      6 19188.96
+ 2021      9 21865.55
+ 2022      1 19068.84
+ 2023      5 25203.78
+ 2024      8 22465.51
+
+Number of records returned:
+9
+
+Runtime (secs):
+0.036951
+
+-----------------------------------end of q2-----------------------------------
+
+
+---------------------------------------q3--------------------------------------
+
+sql:
+
+WITH 
+Months as
+(
+    SELECT year, month
+    FROM tInvoice
+    GROUP BY year, month
+),
+
+Max as
+(
+    SELECT prod_id, prod_desc, 1.*unit_price/100 as unit_price, year, month
+    FROM tProd
+    JOIN Months
+),
+
+Actual as
+(
+    SELECT prod_id, prod_desc, 1.*unit_price/100 as unit_price, year, month
+    FROM tInvoice
+    JOIN tInvoiceDetail USING(invoice_id)
+    JOIN tProd USING(prod_id)
+    GROUP BY year, month, prod_id
+)
+SELECT *
+FROM Max
+LEFT JOIN Actual USING(prod_id, prod_desc, unit_price, year, month)
+WHERE Actual.prod_id IS NULL
+ORDER BY year ASC, month ASC, unit_price DESC
+;
+
+params:
+None
+
+Output:
+ prod_id prod_desc  unit_price  year  month
+     530  Chainsaw      499.99  2016      6
+     530  Chainsaw      499.99  2017      1
+
+Number of records returned:
+2
+
+Runtime (secs):
+0.179801
+
+-----------------------------------end of q3-----------------------------------
+
+
+---------------------------------------q4--------------------------------------
+
+sql:
+
+SELECT prod_id, 
+       prod_desc,
+       sum(qty) as TotalQtySold, 
+       1.*sum(qty*unit_price)/100 as TotalSales
+FROM tInvoiceDetail
+JOIN tProd USING(prod_id)
+GROUP BY prod_id
+ORDER BY TotalSales DESC
+LIMIT 5
+;
+
+params:
+None
+
+Output:
+ prod_id prod_desc  TotalQtySold  TotalSales
+     529 Workbench           910   273000.00
+     528    Ladder          2912   232960.00
+     530  Chainsaw           447   223495.53
+     521     Drill          3164   218316.00
+     527   Toolbox          3342   167100.00
+
+Number of records returned:
+5
+
+Runtime (secs):
+0.039307
+
+-----------------------------------end of q4-----------------------------------
+
+
+---------------------------------------q5--------------------------------------
+
+sql:
+
+WITH 
+LastMonth as
+(
+    SELECT year, month
+    FROM tInvoice
+    ORDER BY year DESC, month DESC
+    LIMIT 1
+),
+
+Cust as
+(
+    SELECT cust_id
+    FROM tInvoice
+    WHERE year IN (SELECT year from LastMonth)
+        AND month IN (SELECT month from LastMonth)
+)
+
+SELECT first, last, address, city, state_id, zip
+FROM tCust
+JOIN tInvoice USING(cust_id)
+JOIN tZip USING(zip)
+JOIN tState USING(state_id)
+WHERE cust_id NOT IN (SELECT cust_id FROM Cust)
+GROUP BY first, last, address, zip
+ORDER BY first ASC, last ASC
+;
+
+params:
+None
+
+Output:
+(NOTE: Output truncated to save space in this report)
+Head:
+           first    last              address    city state_id   zip
+        Bala-Tik Elliott     9088 Valley Road Bayport       MN 55003
+        Bala-Tik  Ingram    1819 Pheasant Run    Moca       PR 00676
+     Bib Fortuna   Zhang     9177 West Avenue   Belen       NM 87002
+           C-3Po  Rivera 6661 Strawberry Lane Granger       WY 82934
+Captain Antilles  Curtis 2327 Prospect Street   Miami       FL 33127
+
+Tail:
+  first    last              address         city state_id   zip
+   Sola  Oneill     2452 Lake Street        Reedy       WV 25270
+Taun We  Oneill 5827 Jefferson Court         Linn       MO 65051
+  Tc-14 Alvarez    4109 Pheasant Run     Superior       WY 82945
+Tey How  Gordon 5972 9th Street West West Rutland       VT 05777
+  Wedge  Gordon      2566 2nd Street        Miami       FL 33196
+
+Number of records returned:
+38
+
+Runtime (secs):
+0.011735
+
+-----------------------------------end of q5-----------------------------------
+
+
+---------------------------------------q6--------------------------------------
+
+sql:
+
+WITH
+TopCust as
+(
+    SELECT cust_id, 1.*sum(qty*unit_price) as TotalSales
+    FROM tInvoice
+    JOIN tInvoiceDetail USING(invoice_id)
+    JOIN tProd USING(prod_id)
+    GROUP BY cust_id
+    ORDER BY TotalSales DESC
+    LIMIT 1
+)
+
+SELECT first, last, address, zip, prod_id, prod_desc, sum(qty) as TotalQty, 1.*sum(qty*unit_price)/100 as TotalSales
+FROM tCust
+JOIN tInvoice USING(cust_id)
+JOIN tInvoiceDetail USING(invoice_id)
+JOIN tProd USING(prod_id)
+WHERE cust_id = (SELECT cust_id FROM TopCust)
+GROUP BY prod_id
+ORDER BY TotalSales DESC
+;
+
+params:
+None
+
+Output:
+(NOTE: Output truncated to save space in this report)
+Head:
+first    last             address   zip  prod_id prod_desc  TotalQty  TotalSales
+ Snap Mcbride 5524 Hawthorne Lane 52746      530  Chainsaw        37    18499.63
+ Snap Mcbride 5524 Hawthorne Lane 52746      529 Workbench        46    13800.00
+ Snap Mcbride 5524 Hawthorne Lane 52746      528    Ladder        38     3040.00
+ Snap Mcbride 5524 Hawthorne Lane 52746      521     Drill        42     2898.00
+ Snap Mcbride 5524 Hawthorne Lane 52746      527   Toolbox        41     2050.00
+
+Tail:
+first    last             address   zip  prod_id prod_desc  TotalQty  TotalSales
+ Snap Mcbride 5524 Hawthorne Lane 52746      505      Bolt        43        43.0
+ Snap Mcbride 5524 Hawthorne Lane 52746      504     Screw        39        19.5
+ Snap Mcbride 5524 Hawthorne Lane 52746      503       Nut        46        11.5
+ Snap Mcbride 5524 Hawthorne Lane 52746      502      Nail        42        10.5
+ Snap Mcbride 5524 Hawthorne Lane 52746      501    Washer        37         3.7
+
+Number of records returned:
+30
+
+Runtime (secs):
+0.040294
+
+-----------------------------------end of q6-----------------------------------
+
+
+---------------------------------------q7--------------------------------------
+
+sql:
+
+WITH 
+Prods as
+(
+    SELECT prod_id, prod_desc
+    FROM tProd
+    GROUP BY prod_id
+),
+
+CustMax as
+(
+    SELECT first, last, address, zip, prod_id, prod_desc
+    FROM tCust
+    LEFT JOIN Prods
+),
+
+CustActual as
+(
+    SELECT first, last, address, zip, prod_id, prod_desc
+    FROM tCust
+    JOIN tInvoice USING(cust_id)
+    JOIN tInvoiceDetail USING(invoice_id)
+    JOIN tProd USING(prod_id)
+    GROUP BY first, last, address, zip, prod_id
+    ORDER BY first, last, address, zip, prod_id
+)
+
+SELECT *
+FROM CustMax
+LEFT JOIN CustActual USING(first, last, address, zip, prod_id, prod_desc)
+WHERE CustActual.prod_id IS NULL
+ORDER BY first ASC, last ASC, address ASC, zip ASC, prod_id ASC
+;
+
+params:
+None
+
+Output:
+(NOTE: Output truncated to save space in this report)
+Head:
+   first    last             address   zip  prod_id prod_desc
+Bala-Tik  Benson 3204 Jackson Avenue 99778      529 Workbench
+Bala-Tik  Benson 3204 Jackson Avenue 99778      530  Chainsaw
+Bala-Tik Elliott    9088 Valley Road 55003      504     Screw
+Bala-Tik Elliott    9088 Valley Road 55003      513    Hammer
+Bala-Tik Elliott    9088 Valley Road 55003      515    Wrench
+
+Tail:
+first    last          address   zip  prod_id prod_desc
+Wedge  Gordon  2566 2nd Street 33196      527   Toolbox
+Wedge  Gordon  2566 2nd Street 33196      529 Workbench
+Wedge  Gordon  2566 2nd Street 33196      530  Chainsaw
+Wedge Schmidt 8114 Valley Road 89427      530  Chainsaw
+Wedge    Todd     7511 Route 1 89701      530  Chainsaw
+
+Number of records returned:
+614
+
+Runtime (secs):
+0.123838
+
+-----------------------------------end of q7-----------------------------------
+
+
+---------------------------------------q8--------------------------------------
+
+sql:
+
+WITH
+Cust as
+(
+    SELECT first, last, address, zip
+    FROM tCust
+    GROUP BY first, last, address, zip
+),
+
+Recent as
+(
+    SELECT first, last, address, zip, invoice_id, 1.*sum(qty*unit_price)/100 as TotalSales
+    FROM tCust
+    JOIN tInvoice USING(cust_id)
+    JOIN tInvoiceDetail USING(invoice_id)
+    JOIN tProd USING(prod_id)
+    WHERE cust_id IN (SELECT cust_id FROM Cust)
+    GROUP BY first, last, address, zip, invoice_id
+    ORDER BY invoice_id DESC
+)
+SELECT * 
+FROM Recent
+LEFT JOIN Cust USING(first, last, address, zip)
+GROUP BY first, last, address, zip
+ORDER BY first ASC, last ASC, address ASC, zip ASC
+;
+
+params:
+None
+
+Output:
+(NOTE: Output truncated to save space in this report)
+Head:
+   first    last              address   zip  invoice_id  TotalSales
+Bala-Tik  Benson  3204 Jackson Avenue 99778       28207      105.81
+Bala-Tik Elliott     9088 Valley Road 55003       26207       90.09
+Bala-Tik  Ingram    1819 Pheasant Run 00676       18967      103.22
+Bala-Tik    Lara     4007 Valley Road 27405       28422        3.00
+Bala-Tik  Miller 8714 Washington Stre 30286       28464      110.64
+
+Tail:
+      first    last              address   zip  invoice_id  TotalSales
+Unkar Plutt  Walker    2416 Pheasant Run 68030       28269      158.24
+      Wedge Elliott 7110 Strawberry Lane 03830       28301       69.00
+      Wedge  Gordon      2566 2nd Street 33196       18405       94.34
+      Wedge Schmidt     8114 Valley Road 89427       28259       13.00
+      Wedge    Todd         7511 Route 1 89701       28286       97.99
+
+Number of records returned:
+251
+
+Runtime (secs):
+1.041701
+
+-----------------------------------end of q8-----------------------------------
+
+
+---------------------------------------q9--------------------------------------
+
+sql:
+
+WITH 
+LastMonth as
+(
+    SELECT year, month
+    FROM tInvoice
+    ORDER BY year DESC, month DESC
+    LIMIT 1
+),
+
+LowestState as
+(
+    SELECT year, month, state_id, 1.*sum(qty*unit_price)/100 as TotalSales
+    FROM tState
+    JOIN tZip USING(state_id)
+    JOIN tCust USING(zip)
+    JOIN tInvoice USING(cust_id)
+    JOIN tInvoiceDetail USING(invoice_id)
+    JOIN tProd USING(prod_id)
+    WHERE month IN (SELECT month FROM LastMonth)
+        AND year IN (SELECT year FROM LastMonth)
+    GROUP BY state_id
+    ORDER BY TotalSales
+    LIMIT 1
+),
+
+StateProds as
+(
+    SELECT state_id, prod_id, prod_desc
+    FROM tProd
+    JOIN tInvoiceDetail USING(prod_id)
+    JOIN tInvoice USING(invoice_id)
+    JOIN tCust USING(cust_id)
+    JOIN tZip USING(zip)
+    JOIN tState USING(state_id)
+    WHERE state_id IN (SELECT state_id FROM LowestState)
+    AND month IN (SELECT month FROM LastMonth)
+    AND year IN (SELECT year FROM LastMonth)
+)
+SELECT prod_id, prod_desc
+FROM tProd
+WHERE prod_id NOT IN (SELECT prod_id FROM StateProds)
+ORDER BY prod_id ASC
+;
+
+params:
+None
+
+Output:
+(NOTE: Output truncated to save space in this report)
+Head:
+ prod_id prod_desc
+     501    Washer
+     502      Nail
+     503       Nut
+     504     Screw
+     508   Bradawl
+
+Tail:
+ prod_id prod_desc
+     526      Wire
+     527   Toolbox
+     528    Ladder
+     529 Workbench
+     530  Chainsaw
+
+Number of records returned:
+19
+
+Runtime (secs):
+0.020661
+
+-----------------------------------end of q9-----------------------------------
+
+
+-----------------------Unrecognized key(s) in submission-----------------------
+
+Nothing to worry about here!
+
+
+--------------------end of Unrecognized key(s) in submission-------------------
+
